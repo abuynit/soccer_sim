@@ -1,0 +1,217 @@
+{
+  "provider": "Sportec / DFL IDSSE",
+  "metrica_included": false,
+  "holdout_match_ids": [
+    "J03WN1",
+    "J03WOY"
+  ],
+  "train_match_ids": [
+    "J03WMX",
+    "J03WOH",
+    "J03WPY",
+    "J03WQQ",
+    "J03WR9"
+  ],
+  "train_matches": [
+    {
+      "match_id": "J03WMX",
+      "division": "1. Bundesliga",
+      "competition_id": "DFL-COM-000001",
+      "source_fps": 25,
+      "target_hz": 5,
+      "downsample_method": "decimate_every_5_frames (no interpolation)",
+      "pitch_canonical_m": [
+        105.0,
+        68.0
+      ],
+      "source_dims_m": [
+        105.0,
+        68.0
+      ],
+      "raw_frames": 145967,
+      "frames_5hz": 29194,
+      "player_rows_5hz": 642268,
+      "events_count": 1789,
+      "player_x_min_max_m": [
+        -2.969999999999999,
+        107.92
+      ],
+      "player_y_min_max_m": [
+        -3.3200000000000003,
+        71.87
+      ],
+      "ball_x_min_max_m": [
+        -2.1000000000000014,
+        107.57
+      ],
+      "ball_y_min_max_m": [
+        -2.4099999999999966,
+        70.81
+      ],
+      "tracking_parquet": "data/canonical_5hz/J03WMX/tracking_5hz.parquet",
+      "events_parquet": "data/canonical_5hz/J03WMX/events.parquet",
+      "split": "train",
+      "canonical_path": "data/canonical_5hz/J03WMX"
+    },
+    {
+      "match_id": "J03WOH",
+      "division": "2. Bundesliga",
+      "competition_id": "DFL-COM-000002",
+      "source_fps": 25,
+      "target_hz": 5,
+      "downsample_method": "decimate_every_5_frames (no interpolation)",
+      "pitch_canonical_m": [
+        105.0,
+        68.0
+      ],
+      "source_dims_m": [
+        105.0,
+        68.0
+      ],
+      "raw_frames": 137214,
+      "frames_5hz": 27443,
+      "player_rows_5hz": 603746,
+      "events_count": 1446,
+      "player_x_min_max_m": [
+        -3.0,
+        108.0
+      ],
+      "player_y_min_max_m": [
+        -3.6700000000000017,
+        71.62
+      ],
+      "ball_x_min_max_m": [
+        -2.3299999999999983,
+        107.12
+      ],
+      "ball_y_min_max_m": [
+        -1.8900000000000006,
+        70.7
+      ],
+      "tracking_parquet": "data/canonical_5hz/J03WOH/tracking_5hz.parquet",
+      "events_parquet": "data/canonical_5hz/J03WOH/events.parquet",
+      "split": "train",
+      "canonical_path": "data/canonical_5hz/J03WOH"
+    },
+    {
+      "match_id": "J03WPY",
+      "division": "2. Bundesliga",
+      "competition_id": "DFL-COM-000002",
+      "source_fps": 25,
+      "target_hz": 5,
+      "downsample_method": "decimate_every_5_frames (no interpolation)",
+      "pitch_canonical_m": [
+        105.0,
+        68.0
+      ],
+      "source_dims_m": [
+        105.0,
+        68.0
+      ],
+      "raw_frames": 146211,
+      "frames_5hz": 29243,
+      "player_rows_5hz": 643346,
+      "events_count": 1572,
+      "player_x_min_max_m": [
+        -3.0,
+        108.0
+      ],
+      "player_y_min_max_m": [
+        -2.0,
+        71.9
+      ],
+      "ball_x_min_max_m": [
+        -1.9600000000000009,
+        106.19
+      ],
+      "ball_y_min_max_m": [
+        -2.9299999999999997,
+        71.14
+      ],
+      "tracking_parquet": "data/canonical_5hz/J03WPY/tracking_5hz.parquet",
+      "events_parquet": "data/canonical_5hz/J03WPY/events.parquet",
+      "split": "train",
+      "canonical_path": "data/canonical_5hz/J03WPY"
+    },
+    {
+      "match_id": "J03WQQ",
+      "division": "2. Bundesliga",
+      "competition_id": "DFL-COM-000002",
+      "source_fps": 25,
+      "target_hz": 5,
+      "downsample_method": "decimate_every_5_frames (no interpolation)",
+      "pitch_canonical_m": [
+        105.0,
+        68.0
+      ],
+      "source_dims_m": [
+        105.0,
+        68.0
+      ],
+      "raw_frames": 142345,
+      "frames_5hz": 28469,
+      "player_rows_5hz": 615721,
+      "events_count": 1658,
+      "player_x_min_max_m": [
+        -3.0,
+        108.0
+      ],
+      "player_y_min_max_m": [
+        -3.219999999999999,
+        72.08
+      ],
+      "ball_x_min_max_m": [
+        -1.6300000000000026,
+        108.0
+      ],
+      "ball_y_min_max_m": [
+        -0.9799999999999969,
+        71.22999999999999
+      ],
+      "tracking_parquet": "data/canonical_5hz/J03WQQ/tracking_5hz.parquet",
+      "events_parquet": "data/canonical_5hz/J03WQQ/events.parquet",
+      "split": "train",
+      "canonical_path": "data/canonical_5hz/J03WQQ"
+    },
+    {
+      "match_id": "J03WR9",
+      "division": "2. Bundesliga",
+      "competition_id": "DFL-COM-000002",
+      "source_fps": 25,
+      "target_hz": 5,
+      "downsample_method": "decimate_every_5_frames (no interpolation)",
+      "pitch_canonical_m": [
+        105.0,
+        68.0
+      ],
+      "source_dims_m": [
+        105.0,
+        68.0
+      ],
+      "raw_frames": 146810,
+      "frames_5hz": 29362,
+      "player_rows_5hz": 645964,
+      "events_count": 1508,
+      "player_x_min_max_m": [
+        -3.0,
+        108.0
+      ],
+      "player_y_min_max_m": [
+        -4.600000000000001,
+        71.66
+      ],
+      "ball_x_min_max_m": [
+        -1.3800000000000026,
+        108.0
+      ],
+      "ball_y_min_max_m": [
+        -2.1899999999999977,
+        70.1
+      ],
+      "tracking_parquet": "data/canonical_5hz/J03WR9/tracking_5hz.parquet",
+      "events_parquet": "data/canonical_5hz/J03WR9/events.parquet",
+      "split": "train",
+      "canonical_path": "data/canonical_5hz/J03WR9"
+    }
+  ]
+}

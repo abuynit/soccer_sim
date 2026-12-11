@@ -1,0 +1,92 @@
+{
+  "provider": "Sportec / DFL IDSSE",
+  "metrica_included": false,
+  "metrica_policy": "Excluded from Sportec train/holdout pool and targets.md to prevent cross-provider coordinate mixing.",
+  "locked_at_utc": "2026-12-11T08:54:48.435921+00:00",
+  "holdout_match_ids": [
+    "J03WN1",
+    "J03WOY"
+  ],
+  "matches": [
+    {
+      "match_id": "J03WN1",
+      "division": "1. Bundesliga",
+      "competition_id": "DFL-COM-000001",
+      "source_fps": 25,
+      "target_hz": 5,
+      "downsample_method": "decimate_every_5_frames (no interpolation)",
+      "pitch_canonical_m": [
+        105.0,
+        68.0
+      ],
+      "source_dims_m": [
+        105.0,
+        68.0
+      ],
+      "raw_frames": 141561,
+      "frames_5hz": 28313,
+      "player_rows_5hz": 596697,
+      "events_count": 1429,
+      "player_x_min_max_m": [
+        -2.969999999999999,
+        107.97999999999999
+      ],
+      "player_y_min_max_m": [
+        -4.100000000000001,
+        70.3
+      ],
+      "ball_x_min_max_m": [
+        -2.009999999999998,
+        108.0
+      ],
+      "ball_y_min_max_m": [
+        -2.700000000000003,
+        69.19
+      ],
+      "tracking_parquet": "data/canonical_5hz/J03WN1/tracking_5hz.parquet",
+      "events_parquet": "data/canonical_5hz/J03WN1/events.parquet",
+      "split": "holdout",
+      "canonical_path": "data/canonical_5hz/holdout/J03WN1"
+    },
+    {
+      "match_id": "J03WOY",
+      "division": "2. Bundesliga",
+      "competition_id": "DFL-COM-000002",
+      "source_fps": 25,
+      "target_hz": 5,
+      "downsample_method": "decimate_every_5_frames (no interpolation)",
+      "pitch_canonical_m": [
+        105.0,
+        68.0
+      ],
+      "source_dims_m": [
+        105.0,
+        68.0
+      ],
+      "raw_frames": 142536,
+      "frames_5hz": 28508,
+      "player_rows_5hz": 627176,
+      "events_count": 1562,
+      "player_x_min_max_m": [
+        -2.9200000000000017,
+        107.88
+      ],
+      "player_y_min_max_m": [
+        -2.6700000000000017,
+        71.36
+      ],
+      "ball_x_min_max_m": [
+        -1.6099999999999994,
+        106.81
+      ],
+      "ball_y_min_max_m": [
+        -3.1400000000000006,
+        71.33
+      ],
+      "tracking_parquet": "data/canonical_5hz/J03WOY/tracking_5hz.parquet",
+      "events_parquet": "data/canonical_5hz/J03WOY/events.parquet",
+      "split": "holdout",
+      "canonical_path": "data/canonical_5hz/holdout/J03WOY"
+    }
+  ]
+}
