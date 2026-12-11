@@ -10,7 +10,7 @@ An engineering roadmap and technical specification for building a deterministic,
 * **Dumb baseline second:** Build the simplest end-to-end match loop, thin 2D replay viewer, and LLM-readable debug snapshot early so every commit is visually and numerically verified from Day 1\.  
 * **One mechanism at a time behind statistical gates:** Add features sequentially. A change is kept only if it improves target metrics by at least **2 standard errors (SE)** across `N=20` seeds without regressing other core metrics by \>= 2 SE (keeping `N=8` strictly for fast dev sanity runs); otherwise revert.  
 * **Data hygiene before fitting:** Audit receiver tagging and lock 1–2 full holdout matches in Phase 1 before fitting any empirical model.  
-* **Local & Doc Source of Truth (No-Git Workflow):** Keep `PLAN.md`, `data/targets.md`, and `results/latest.md` in the local project folder (`~/soccer_sim`) alongside this Google Doc mirror, track engine revisions via a `SIM_VERSION` constant in `engine/sim.py`, and copy/back up the project folder before each step.  
+* **Version-Controlled Source of Truth (Git \+ Google Doc):** Keep `PLAN.md`, `data/targets.md`, and `results/latest.md` committed in the Git repository (`~/soccer_sim`) alongside this Google Doc mirror, commit passing steps with clear messages, use short Git commit hashes (`git rev-parse --short HEAD`) to identify engine revisions, and use `git checkout -- .` / `git revert` rather than manual folder copies.  
 * **Data attribution:** Include required StatsBomb Open Data attribution in `README.md`.  
 * **Defer computer vision:** Treat broadcast video extraction as an isolated downstream project once the core simulation engine is validated.
 
@@ -80,7 +80,7 @@ Built immediately after the Phase 2 baseline passes so any bug can be diagnosed 
   * `--from-replay file.json --tick N`: Snapshots real tracking data in the exact same format so simulated and real states can be compared side-by-side.  
   * `--break-on <condition>`: Stops the sim at the first anomaly (e.g., `--break-on "pass_len>40"` or `--break-on "invariant"`) and prints the snapshot.  
 * **Snapshot Contents (Strict Order):**  
-  1. **Header:** Seed, tick, match clock, period, score, `SIM_VERSION`, pitch size (105m × 68m), explicit attack direction for Home and Away (which flips at halftime), and possession team with possession duration.  
+  1. **Header:** Seed, tick, match clock, period, score, sim version / short git commit hash (`git rev-parse --short HEAD`), pitch size (105m × 68m), explicit attack direction for Home and Away (which flips at halftime), and possession team with possession duration.  
   2. **ASCII Pitch:** \~70×23 characters, fixed width per row. Home \= lowercase letters/digits, Away \= UPPERCASE, `*` \= ball, `@` \= ball carrier. Includes legend line and goal markers.  
   3. **Player Table:** ID, team, role, x/y in meters, speed, current intent (press, run, hold shape, carry, etc.), and distance to ball.  
   4. **Ball Line:** Position, velocity, owner, and last touch.  
@@ -222,7 +222,7 @@ Use one dedicated chat per phase (\~7 chats total) to keep context clean and avo
 **Handoff Protocol (Dual Sync):**
 
 * Start each new chat in regular Chat mode (not Temporary Chat) with Google Workspace enabled, referencing this document by title or link and stating which phase is starting.  
-* After clearing each phase gate, update both this Google Doc and the repo (`PLAN.md` and `results/latest.md`) so the next chat starts clean with zero baggage.
+* After clearing each phase gate, commit `PLAN.md`, `data/targets.md`, and `results/latest.md` in Git in addition to updating this Google Doc so the next chat starts clean with zero baggage.
 
 # **10\. Personal Working Playbook (AI-Assisted Coding Guide)**
 
@@ -245,7 +245,7 @@ Use the Shared Header and phase-specific prompts in Section 11 at the start of e
 
 ## **10.4 Protect Your Work**
 
-* Copy/back up the `~/soccer_sim` project folder before each step so you always have a safe rollback point, and bump `SIM_VERSION` in `engine/sim.py` whenever a gate passes.  
+* Commit working progress in Git (`git add .` and `git commit -m "..."`) before and after major steps so you have instant rollback points (`git checkout -- .` or `git revert`), and record the short commit hash (`git rev-parse --short HEAD`) when a gate passes.  
 * Do not let Gemini rewrite working files "to clean up". Instruct: "change only the function I named".
 
 ## **10.5 Use Two AIs as a Check**
@@ -277,7 +277,9 @@ Rules:
 - If anything is unclear or a plan assumption looks wrong, ask me before guessing.
 - Every step must end with a check I can run and paste back as proof.
 - When a step is done, tell me which gate in PLAN.md it moves toward and whether we passed it, in plain language.
-- I don't use git, so put a SIM_VERSION constant in engine/sim.py and tell me when to bump it.
+
+- Track revisions with Git commit hashes (git rev-parse --short HEAD) and tell me when to commit (git add . / git commit) after passing a step or gate.
+
 ```
 
 ## **Chat 1 — Phase 1 (Data Audit, Targets & Scoreboard)**
@@ -306,10 +308,12 @@ We're on Phase 1. Work through it in this order, one step at a time, and wait fo
 
 We're on Phase 2 (Phase 1 is done; targets.md and benchmark.py are ready). Build in this order, checking each before the next:
 1. engine/pitch.py and engine/physics.py (use the continuous segment-based ball checks from the plan).
-2. engine/agents.py and engine/sim.py: 22 static 4-3-3 agents (calm Phase 2 baseline a_max ~ 3.5 m/s^2), ball, simple stochastic pass/carry/shot, restarts, goals, and one numpy.random.Generator per match. Include SIM_VERSION in engine/sim.py.
+
+2. engine/agents.py and engine/sim.py: 22 static 4-3-3 agents (calm Phase 2 baseline a_max ~ 3.5 m/s^2), ball, simple stochastic pass/carry/shot, restarts, goals, and one numpy.random.Generator per match.
 3. Run the Phase 2 gate on N=8 full 90-minute seeds and paste me the results table.
 4. viewer/replay_viewer.py (thin 2D viewer) so I can watch a match.
-5. Milestone 2B: engine/debug.py and scripts/snap.py with brief/full/diff modes and --copy / --from-replay / --break-on flags. Use SIM_VERSION in the snapshot header. Check the brief character budget with a real snapshot and tell me which option from the plan we should use.
+
+5. Milestone 2B: engine/debug.py and scripts/snap.py with brief/full/diff modes and --copy / --from-replay / --break-on flags. Include short git commit hash support in the snapshot header. Check the brief character budget with a real snapshot and tell me which option from the plan we should use.
 6. Help me run the blind LLM comprehension test (give me 6 snapshots, 2 with deliberately injected bugs).
 ```
 
