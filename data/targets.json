@@ -1,0 +1,57 @@
+{
+  "sportec_train": {
+    "train_matches": [
+      "J03WMX",
+      "J03WOH",
+      "J03WPY",
+      "J03WQQ",
+      "J03WR9"
+    ],
+    "total_match_minutes": 479.03666666666675,
+    "passes_per_match_min": 9.32,
+    "overall_pass_completion_pct": 80.21,
+    "chain_len_median": 2.0,
+    "chain_len_p90": 9.0,
+    "active_ball_in_play_pct": 74.69,
+    "thirds_share_pct": [
+      27.7,
+      39.7,
+      32.6
+    ],
+    "team_x_span_m": 51.3,
+    "team_y_span_m": 40.09,
+    "outfield_km_per_90": 6.97,
+    "player_speed_median": 1.42,
+    "player_speed_p90": 3.86,
+    "ball_speed_median": 1.72,
+    "ball_speed_p90": 12.84,
+    "clumping_frame_rate_pct": 15.443,
+    "mean_pass_length_m": 0.0,
+    "turnovers_per_90": 217.19,
+    "pingpong_turnover_rate_pct": 4.758,
+    "progressive_pass_share_pct": 0.0,
+    "unforced_turnover_rate_pct": 0.0,
+    "final_third_entries_per_90": 0.0
+  },
+  "statsbomb_subset": {
+    "comp_id": 2,
+    "season_id": 27,
+    "season_match_pool_size": 380,
+    "sampled_matches_count": 40,
+    "passes_per_match_min": 10.14,
+    "overall_pass_completion_pct": 76.68,
+    "pass_comp_by_third_pct": [
+      71.5,
+      82.6,
+      69.8
+    ],
+    "shots_per_90": 24.37,
+    "goals_per_90": 2.56,
+    "non_foul_restarts_per_90": 68.47,
+    "summed_xg_per_90": 2.38,
+    "shot_in_box_share_pct": 57.5,
+    "final_third_entries_per_90": 63.56,
+    "avg_match_minutes": 94.9
+  },
+  "row_count": 23
+}
